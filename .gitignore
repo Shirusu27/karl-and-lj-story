@@ -19,3 +19,6 @@ Thumbs.db
 # impeccable local-only state
 .impeccable/config.local.json
 .impeccable/review/
+
+.vercel
+.env*
