@@ -1,0 +1,21 @@
+# dependencies
+node_modules
+
+# build output
+dist
+dist-ssr
+*.local
+
+# vercel
+.vercel
+
+# editor / os
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+.vscode/*
+!.vscode/extensions.json
+
+# impeccable local-only state
+.impeccable/config.local.json
+.impeccable/review/
