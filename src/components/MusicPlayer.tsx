@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { story } from '../data/story';
 import { song } from '../lib/media';
 import { MusicIcon, PauseIcon } from './Icons';
 
@@ -50,12 +51,12 @@ export function MusicPlayer() {
         className={`music-pill ${playing ? 'is-playing' : ''}`}
         onClick={toggle}
         aria-pressed={playing}
-        aria-label={playing ? 'Pause our song' : 'Play our song'}
+        aria-label={playing ? story.music.pause : story.music.play}
       >
         <span className="music-pill__disc" aria-hidden="true">
           <span className="music-pill__hole" />
         </span>
-        <span className="music-pill__text">{playing ? 'Pause our song' : 'Play our song'}</span>
+        <span className="music-pill__text">{playing ? story.music.pause : story.music.play}</span>
         {playing ? <PauseIcon aria-hidden="true" /> : <MusicIcon aria-hidden="true" />}
       </button>
     </>

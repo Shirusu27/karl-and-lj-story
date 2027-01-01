@@ -6,13 +6,13 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { SmoothScroll } from './components/SmoothScroll';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { Manifesto } from './components/Manifesto';
-import { Film } from './components/Film';
-import { Reasons } from './components/Reasons';
-import { LoveLetter } from './components/LoveLetter';
+import { Timeline } from './components/Timeline';
+import { Extras } from './components/Extras';
+import { Letter } from './components/Letter';
 import { Finale } from './components/Finale';
 import { Footer } from './components/Footer';
 import { MusicPlayer } from './components/MusicPlayer';
+import { ChapterRail } from './components/ChapterRail';
 
 export default function App() {
   const prefersReduced = Boolean(useReducedMotion());
@@ -45,15 +45,15 @@ export default function App() {
 
         <main id="main">
           <Hero started={started} />
-          <Manifesto />
-          <Film />
-          <Reasons />
-          <LoveLetter />
+          <Timeline />
+          <Extras />
+          <Letter />
           <Finale />
         </main>
 
         <Footer />
         <MusicPlayer />
+        <ChapterRail />
       </div>
 
       <div className="grain" aria-hidden="true" />

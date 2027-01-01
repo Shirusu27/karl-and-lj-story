@@ -2,8 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 // Self-hosted typefaces — no third-party font requests at runtime.
-import '@fontsource/gloock/latin-400.css';
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/courier-prime/latin-400.css';
+import '@fontsource/courier-prime/latin-700.css';
 import '@fontsource/spectral/latin-400.css';
 import '@fontsource/spectral/latin-400-italic.css';
 import '@fontsource/spectral/latin-500.css';
@@ -13,9 +14,7 @@ import 'lenis/dist/lenis.css';
 
 import './styles/global.css';
 import './styles/hero.css';
-import './styles/manifesto.css';
-import './styles/film.css';
-import './styles/reasons.css';
+import './styles/timeline.css';
 import './styles/letter.css';
 import './styles/finale.css';
 

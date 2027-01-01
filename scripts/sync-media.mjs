@@ -4,6 +4,9 @@
  * and public/music. Runs automatically before `npm run dev` and `npm run build`.
  *
  * Photo order is natural (numeric-aware), so 01.jpg … 12.jpg just work.
+ *   01      cover photo in the opening
+ *   02–12   chapters 01–11, in order
+ *   13+     optional extra keepsakes before the letter
  */
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -41,7 +44,7 @@ const musicFiles = await listFiles(musicDir, MUSIC_EXTENSIONS);
 
 const photos = photoFiles.map((file, index) => {
   const slot = index + 1;
-  const role = slot === 1 ? 'hero-main' : slot === 2 ? 'hero-note' : slot === 3 ? 'letter' : 'reel';
+  const role = slot === 1 ? 'cover' : slot <= 12 ? 'chapter' : 'extra';
   return {
     slot,
     role,
@@ -64,9 +67,10 @@ const payload = {
 await mkdir(path.dirname(outFile), { recursive: true });
 await writeFile(outFile, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
 
-const reelCount = Math.max(0, photos.length - 3);
+const chapterCount = Math.min(Math.max(0, photos.length - 1), 11);
+const extraCount = Math.max(0, photos.length - 12);
 console.log(
   `[media] ${photos.length} photo${photos.length === 1 ? '' : 's'} found` +
-    ` (${Math.min(photos.length, 3)} feature slots, ${reelCount} reel frame${reelCount === 1 ? '' : 's'})` +
+    ` (${chapterCount} chapter slot${chapterCount === 1 ? '' : 's'} filled, ${extraCount} extra${extraCount === 1 ? '' : 's'})` +
     `${music ? ` · song: ${music.file}` : ' · no song yet'}`,
 );

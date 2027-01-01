@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Karl & LJ — a 2026 love story, told as a scrollable film.",
+  "description": "Alaala 2026 — a year-end memory box for LJ, from Karl.",
   "scripts": {
     "sync:media": "node scripts/sync-media.mjs",
     "predev": "npm run sync:media",
@@ -14,9 +14,9 @@
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
     "@fontsource-variable/caveat": "^6.0.2",
-    "@fontsource-variable/manrope": "^6.0.0",
-    "@fontsource/gloock": "^6.0.1",
+    "@fontsource/courier-prime": "^6.0.1",
     "@fontsource/spectral": "^6.0.2",
     "@vercel/analytics": "^2.0.1",
     "canvas-confetti": "^1.9.4",

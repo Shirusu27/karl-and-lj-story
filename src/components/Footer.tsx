@@ -1,41 +1,39 @@
 import { story } from '../data/story';
-import { ArrowUpIcon, SparkleIcon } from './Icons';
-
-const RIBBON = ['Karl loves LJ', '2026', 'Always', 'Here’s to us'] as const;
+import { ArrowUpIcon, HeartIcon } from './Icons';
 
 export function Footer() {
   const footer = story.footer;
 
   return (
     <footer className="footer">
-      <div className="footer__ribbon" aria-hidden="true">
-        <div className="footer__ribbon-row">
-          {RIBBON.map((item, index) => (
-            <span className="footer__ribbon-unit" key={item}>
-              <span>{item}</span>
-              {index < RIBBON.length - 1 ? <SparkleIcon className="footer__ribbon-star" /> : null}
-            </span>
-          ))}
-        </div>
-      </div>
-
       <div className="footer__inner">
         <div className="footer__top">
           <p className="footer__hand">{footer.hand}</p>
           <a href="#top" className="footer__replay">
             <ArrowUpIcon aria-hidden="true" />
-            <span>{footer.topLabel}</span>
+            <span>{footer.replay}</span>
           </a>
         </div>
 
-        <h2 className="footer__title">
-          <span>{footer.titleLead}</span>{' '}
-          <span className="footer__title-accent">{footer.titleAccent}</span>
-        </h2>
+        <p className="footer__identity">
+          <span>{footer.identityLead}</span>{' '}
+          <span>{footer.identityTail}</span>{' '}
+          <span className="footer__identity-accent">{footer.identityAccent}</span>
+        </p>
 
         <div className="footer__bottom">
-          <p className="footer__names">{footer.names}</p>
-          <p className="footer__meta">{footer.meta}</p>
+          <div className="footer__copy">
+            <p className="footer__note">{footer.note}</p>
+            <p className="footer__still">
+              <HeartIcon filled aria-hidden="true" />
+              {footer.still}
+            </p>
+          </div>
+
+          <p className="footer__meta">
+            <span>{footer.metaDate}</span>
+            <span>{footer.metaMade}</span>
+          </p>
         </div>
       </div>
     </footer>

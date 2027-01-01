@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  KARL & LJ — EDIT EVERYTHING HERE
+ *  ALAALA 2026 — EDIT EVERYTHING HERE
  * ─────────────────────────────────────────────────────────────
  *  Every word on the site lives in this file. Change it freely.
  *
@@ -8,141 +8,446 @@
  *  a yellow highlighter stroke, or *single asterisks* to italicise.
  *
  *  Photos are not listed here. Drop them into public/photos:
- *    01 = hero main portrait      02 = hero polaroid
- *    03 = letter photo            04–12 = the film reel
- *  Captions for the reel are the `reel.frames` list below.
+ *    01      = cover photo in the opening
+ *    02–12   = keepsakes 01–11, in order
+ *    13+     = optional extra keepsakes before the envelope
+ *
+ *  These keepsakes are gathered at the end of 2026, but they span
+ *  the whole story — not just one calendar year.
  */
+
+export type ArtType =
+  | 'smile'
+  | 'padula'
+  | 'message'
+  | 'flowers'
+  | 'calls'
+  | 'pool'
+  | 'deans'
+  | 'cebu'
+  | 'anniversary'
+  | 'skyrim'
+  | 'interns';
+
+export type Chapter = {
+  id: string;
+  number: string;
+  tag: string;
+  title: string;
+  accent: string;
+  paragraphs: string[];
+  handNote: string;
+  photo: { slot: number; alt: string; label: string };
+  art: ArtType;
+};
+
 export const story = {
-  names: {
-    him: 'Karl Angelo Medina',
-    her: 'LJ Caballero',
-    himShort: 'Karl',
-    herShort: 'LJ',
-    year: '2026',
+  meta: {
+    title: 'Alaala 2026 — For LJ, from Karl',
+    description:
+      'A year-end memory box for LJ Caballero, from Karl Angelo Medina. Eleven keepsakes on one red thread, one sealed letter, and a heart to press.',
+    themeColor: '#180a2e',
+  },
+
+  preloader: {
+    hand: 'for LJ',
+    caption: 'opening the memory box',
+    skip: 'Skip intro',
   },
 
   hero: {
-    lead: 'A whole year, one favorite person.',
-    sub: 'A love story in twelve months, and every ordinary, extraordinary moment in between.',
-    cta: 'Press play on our year',
-    scrollCue: 'Scroll to begin',
-    noteCaption: 'my favorite person, always',
-    badgeText: 'KARL LOVES LJ • 2026 • KARL LOVES LJ • 2026 • ',
-    altMain: 'Karl and LJ together in 2026',
-    altNote: 'A polaroid of Karl and LJ',
-    ribbon: ['Karl loves LJ', '2026', 'A year in us', 'Always'],
-  },
-
-  manifesto: {
-    quoteSegments: [
-      { text: 'Of all the things that happened in 2026, ' },
-      { text: 'you are still my favorite one.', accent: true },
-    ],
-    statement: ['365 days.', 'And I’d still choose you', 'in every single one.'],
-    body: 'This year wasn’t just twelve months I lived through. It was the year I kept catching myself smiling at my phone, saving up little stories to tell you, and quietly thinking: I hope she knows how loved she is. So I built you a whole corner of the internet to make sure.',
-    note: 'yes, I really did this ♥',
-    signoff: '— Karl',
-  },
-
-  wordMarquee: ['the ordinary', 'the silly', 'the soft', 'the us', 'the always'],
-
-  reel: {
-    titleLead: 'Our year,',
-    titleAccent: 'on film.',
-    description:
-      'A handful of frames from a year I’d live again in a heartbeat. Keep scrolling and the reel moves with you.',
-    hintDesktop: 'Keep scrolling, the reel moves with you',
-    hintTouch: 'Swipe through the reel',
-    frameWord: 'frame',
-    placeholderLabel: 'our photo goes here',
-    emptyHint: 'add photos 04–12 to public/photos',
-    extraCaption: 'another frame I want to keep',
-    frames: [
-      'where the year began',
-      'the in-between magic',
-      'you, in your element',
-      'golden hour, every hour',
-      'my favorite kind of chaos',
-      'slow mornings',
-      'that laugh I’d know anywhere',
-      'one more night, please',
-      'and I’d choose you again',
-    ],
-  },
-
-  reasons: {
-    titleLead: 'A pocketful of',
-    titleAccent: 'little reasons',
-    titleTail: 'I love you.',
+    dateline: 'December 31, 2026',
+    time: '11:58 PM',
+    handNote: 'for LJ, my mi amore',
+    year: '2026',
+    headline: 'It started with a smile I couldn’t forget.',
+    accent: 'smile',
     intro:
-      'For the days you forget how easy you are to love. Tap the card whenever you need a reminder. There’s always another one.',
-    button: 'Another reason',
-    cardLabel: 'reason',
-    items: [
-      'The way you laugh, especially when you’re trying not to.',
-      'How one message from you can turn my whole day around.',
-      'Your soft heart, even when you pretend you’re tough.',
-      'The way you make ordinary days feel worth remembering.',
-      'How safe silence feels when I’m with you.',
-      'Your stubborn little smile. You know the one.',
-      'How you show up for the people you love. Fully, every time.',
-      'The way you love me. I promise I’ll never take that for granted.',
-    ],
+      'Before the year ends, I wanted you to have somewhere to keep it all: the waiting, the late-night calls, the hard parts, the ridiculous PowerPoint, and every little thing that still makes me laugh. Eleven keepsakes from two years and one month.',
+    scrollCue: 'Start with the smile',
+    index: ['11 keepsakes', '1 letter', '1 heart to press'],
+    photo: {
+      slot: 1,
+      alt: 'Karl and LJ together',
+      label: 'us, somewhere along the way',
+    },
+    printCaption: 'us, somewhere along the way',
+    postmarkTop: 'DEC 31 · 2026',
+    postmarkBottom: 'FOR LJ',
+  },
+
+  chapters: [
+    {
+      id: 'smile',
+      number: '01',
+      tag: 'First year · SCC',
+      title: 'The girl whose smile I couldn’t forget.',
+      accent: 'smile',
+      paragraphs: [
+        'It started in my first year at Saint Columban College. I saw you, and something about your smile caught me and never really let go.',
+        'We hadn’t even properly talked yet. I just knew I wanted to know you. But you were still with your ex, and I wasn’t going to force my way into a place that wasn’t mine.',
+        'The onstage moment with your ex — the hand I saw — stayed with me longer than I’d like to admit. I wasn’t in a place to be jealous, so I kept it to myself and kept my distance.',
+        'I waited. Almost two years.',
+      ],
+      handNote: 'I didn’t even know you yet. I just knew.',
+      photo: {
+        slot: 2,
+        alt: 'A photo from Karl and LJ’s first year at Saint Columban College',
+        label: 'the girl with the smile',
+      },
+      art: 'smile',
+    },
+    {
+      id: 'padula',
+      number: '02',
+      tag: 'PADULA',
+      title: 'My first attempt to talk to you.',
+      accent: 'first attempt',
+      paragraphs: [
+        'PADULA was a school sports event, and it gave me my first real chance to talk to you. I was so nervous that I did something ridiculous.',
+        'I walked up and told you I had fallen for someone else. A lie, obviously. I had liked you for so long that I forgot how to act normal around you.',
+        'It wasn’t the smooth first conversation I had rehearsed in my head. But I got to talk to you. That was a start.',
+      ],
+      handNote: 'Smooth, Karl. Real smooth.',
+      photo: { slot: 3, alt: 'Karl and LJ being silly together', label: 'us being ridiculous' },
+      art: 'padula',
+    },
+    {
+      id: 'november',
+      number: '03',
+      tag: 'November 1',
+      title: 'The day I finally told you.',
+      accent: 'finally told you',
+      paragraphs: [
+        'You kept showing up on my TikTok. I used that as my excuse to message you, and somehow a simple conversation turned into the bravest thing I had done in almost two years.',
+        'I told you I liked you. After keeping it to myself for so long, you finally knew.',
+        'November 1 is the day those feelings stopped being a secret. It’s also where the conversations that brought us closer began.',
+      ],
+      handNote: 'Two years of quiet, and then: “I like you.”',
+      photo: {
+        slot: 4,
+        alt: 'A photo from the early days of Karl and LJ’s conversations',
+        label: 'where it all started',
+      },
+      art: 'message',
+    },
+    {
+      id: 'flowers',
+      number: '04',
+      tag: 'Our first date',
+      title: 'Rotonda, and the first flowers I ever gave you.',
+      accent: 'first flowers',
+      paragraphs: [
+        'Our first date was at Rotonda. I wanted the day to feel special, so I bought you flowers. They cost around ₱1,700, and I would have spent it a hundred times over.',
+        'It was the first time I had ever given you flowers. It wasn’t really about the bouquet. It was about finally being able to do something I had only imagined while admiring you from a distance.',
+      ],
+      handNote: 'I still remember how it felt to hand them to you.',
+      photo: { slot: 5, alt: 'Karl and LJ on their first date at Rotonda', label: 'our first date' },
+      art: 'flowers',
+    },
+    {
+      id: 'calls',
+      number: '05',
+      tag: 'Then, every night',
+      title: 'We talked like the night would wait for us.',
+      accent: 'the night would wait',
+      paragraphs: [
+        'For a while, we spent almost every possible hour on video calls. We would stay up until we were too tired to think, neither of us wanting to be the first to hang up.',
+        'Nothing special had to happen. Seeing your face and hearing whatever was on your mind was enough for me.',
+        'Those sleepless nights were how I learned that missing someone can feel a lot like happiness.',
+      ],
+      handNote: '24 hours a day, if we could.',
+      photo: {
+        slot: 6,
+        alt: 'Karl and LJ on one of their long video calls',
+        label: 'sleepless nights, full heart',
+      },
+      art: 'calls',
+    },
+    {
+      id: 'resort',
+      number: '06',
+      tag: 'With our friends',
+      title: 'The hugs I still remember.',
+      accent: 'still remember',
+      paragraphs: [
+        'We went to Lei’s Resort with our friends. We swam, we laughed, and sometimes you would hug me from behind in the pool.',
+        'It was such a small thing. But it stayed with me. Maybe because the best memories rarely announce themselves. They just happen, and then you carry them.',
+      ],
+      handNote: 'A simple hug, and I still remember exactly how it felt.',
+      photo: {
+        slot: 7,
+        alt: 'Karl and LJ with friends at Lei’s Resort',
+        label: 'Lei’s Resort with the gang',
+      },
+      art: 'pool',
+    },
+    {
+      id: 'deans',
+      number: '07',
+      tag: 'Her dream, our effort',
+      title: 'I watched you become a Dean’s Lister.',
+      accent: 'Dean’s Lister',
+      paragraphs: [
+        'I knew how much that meant to you. You wanted to prove yourself to your family, to the people who worked hard to support your studies, and to yourself.',
+        'So I gave my time, my energy, and my brain to help you get there. I wanted you to pass. I wanted you to be proud. I wanted the people behind you to see what I already saw in you.',
+        'Somewhere in all that giving, I started to run on empty. I don’t regret cheering for you. I just wish I had learned sooner that I was allowed to take care of me, too.',
+      ],
+      handNote: 'Your name on that list. I was so proud of you.',
+      photo: {
+        slot: 8,
+        alt: 'LJ working on her studies or celebrating her Dean’s Lister award',
+        label: 'her hard work paid off',
+      },
+      art: 'deans',
+    },
+    {
+      id: 'cebu',
+      number: '08',
+      tag: 'The trip that tested us',
+      title: 'Cebu. The trip that almost ended everything.',
+      accent: 'almost ended everything',
+      paragraphs: [
+        'We had already separated once before, so Cebu scared me in a way I didn’t know how to say. It was supposed to be a happy trip with our friends, but a misunderstanding between us turned into a fight that followed us through much of it.',
+        'When we got home, I thought we had reached the end again. Then you dropped your things at your house and came straight to mine. We talked. We made up.',
+        'I never forgot that. Even after everything, we found our way back to each other.',
+      ],
+      handNote: 'You came straight to my house. I’ll never forget that.',
+      photo: {
+        slot: 9,
+        alt: 'Karl and LJ on their trip to Cebu with friends',
+        label: 'Cebu, with our friends',
+      },
+      art: 'cebu',
+    },
+    {
+      id: 'anniversary',
+      number: '09',
+      tag: 'Our second anniversary',
+      title: 'Two years. We didn’t pretend it was perfect.',
+      accent: 'didn’t pretend',
+      paragraphs: [
+        'When our second anniversary came, I didn’t want to hand you a pretty message that skipped over the hard parts. I wanted to remember everything: the waiting, the misunderstandings, the ways I lost myself, and the ways I hurt you.',
+        'I hurt you with my words, and I hurt you with my hands. I kicked you. I nearly strangled you. I can name the places — Dapitan, my birthday — but naming them doesn’t make them lighter. There is no excuse for any of it. Not exhaustion, not anger, not how much I was carrying. I was responsible for my hands and my mouth, and I wasn’t safe. I’m sorry.',
+        'I’m learning to notice when I’m close to my limit, to step back and set boundaries before I reach that edge, so I never put you in that position again. That has to be shown in my actions, not just written here. You don’t owe me trust; I have to earn it back slowly. Two years meant something to me, even if we were never officially boyfriend and girlfriend. It still does.',
+      ],
+      handNote: 'I’m sorry for every time I made it unsafe. I’m working on being someone safe.',
+      photo: {
+        slot: 10,
+        alt: 'Karl and LJ together around their second anniversary',
+        label: 'two years of us',
+      },
+      art: 'anniversary',
+    },
+    {
+      id: 'skyrim',
+      number: '10',
+      tag: 'Intermission',
+      title: 'I once made a whole PowerPoint to convince you to buy me Skyrim.',
+      accent: 'Skyrim',
+      paragraphs: [
+        'Not every memory is heavy. One of my favorites is still ridiculous: I made an entire slide presentation, transitions and all, arguing why buying me Skyrim Special Edition plus the Anniversary Edition would be a wise investment.',
+        'You didn’t stand a chance against my business case. HAHAHAHA.',
+        'I like remembering this one. It reminds me that even in the middle of everything, we still had room for jokes, games, and laughing at nothing.',
+      ],
+      handNote: 'A whole presentation. I regret nothing.',
+      photo: { slot: 11, alt: 'A funny photo of Karl and LJ being ridiculous together', label: 'us being ridiculous' },
+      art: 'skyrim',
+    },
+    {
+      id: 'december',
+      number: '11',
+      tag: 'December 2026',
+      title: 'Different desks. Same story.',
+      accent: 'Same story',
+      paragraphs: [
+        'Right now, we’re finishing our internships at different places. You’re at DILG; I’m at GSIS. Different offices, different people, different days.',
+        'We still talk. We still check in on each other. We still have the occasional misunderstanding. But as of tonight, we’re still in our mutual understanding, still growing, and I’m grateful for that.',
+        'The biggest thing that changed this year wasn’t something that happened between us. It’s happening inside me. I’m slowly finding myself again: my focus, my friends, my work, my future. I’m learning that I can care for you, support you, and love you without abandoning myself or trying to fix everything in your life. I’m learning to see when I’m close to my limit and to set boundaries before my exhaustion turns into something you have to survive.',
+      ],
+      handNote: 'Two desks, one thread. Still finding my way back to me.',
+      photo: { slot: 12, alt: 'Karl and LJ in December 2026', label: 'December 2026 — still here' },
+      art: 'interns',
+    },
+  ] as Chapter[],
+
+  keepsakes: {
+    smile: {
+      stickyTop: 'first year · SCC',
+      stickyNote: 'I liked you before I even knew you.',
+    },
+    padula: {
+      title: 'PADULA',
+      venue: 'SCC Sports Event',
+      admit: 'ADMIT ONE',
+      line1: 'First attempt at talking to you',
+      line2: 'A very smooth confession (not)',
+      barcodeNote: 'NO. 001 · KEEP THIS STUB',
+    },
+    message: {
+      stamp: 'NOV 1',
+      time: 'delivered',
+      bubbles: [
+        'okay this is random but you keep showing up on my TikTok',
+        'there’s something I’ve been keeping to myself for almost two years...',
+        'I like you.',
+      ],
+    },
+    flowers: {
+      title: 'FLOWERS FOR LJ',
+      line1: 'First bouquet · First date',
+      line2: 'Rotonda',
+      priceLabel: 'TOTAL',
+      price: '₱1,700',
+      total: 'Worth every peso',
+      date: 'A day I’ll keep',
+    },
+    calls: {
+      big: '24/7',
+      status: 'CALL CONNECTED',
+      start: 'late night',
+      end: 'early morning',
+      caption: 'ended by: sleep (not by choice)',
+      tagline: 'Every night, if we could.',
+    },
+    pool: {
+      title: 'LEI’S RESORT',
+      subtitle: 'Swimming pass',
+      lines: ['Good for one sunny day', 'With our friends', 'Hugs from behind: unlimited'],
+      stamp: 'POOL DAY',
+    },
+    deans: {
+      school: 'Saint Columban College',
+      award: 'Dean’s Lister',
+      name: 'LJ Caballero',
+      line: 'For the hard work, the late nights, and the strength you kept finding.',
+      sealTop: 'PROUD',
+      sealBottom: 'OF YOU',
+    },
+    cebu: {
+      title: 'CEBU',
+      sub: 'Boarding pass · round trip',
+      lines: ['With our friends', 'A fight that followed us home', 'Still came back to each other'],
+      stamp: 'MADE IT BACK',
+    },
+    anniversary: {
+      big: '2',
+      label: 'YEARS',
+      lines: ['Not perfect. Not pretend.', 'Thank you for trying.', 'I’m sorry for the times I made it unsafe.'],
+      stamp: 'STILL GROWING',
+    },
+    skyrim: {
+      deckLabel: 'A business proposal · by Karl Angelo Medina',
+      slides: [
+        {
+          heading: 'Why you should buy me Skyrim',
+          body: 'Special Edition + Anniversary Edition',
+          foot: 'For the consideration of LJ Caballero',
+        },
+        {
+          heading: 'The investment',
+          body: 'One game. Hundreds of hours. One very happy Karl. Both editions included.',
+          foot: 'A wise financial decision, probably',
+        },
+        {
+          heading: 'The return',
+          body: 'You get to watch me shout at dragons. I get to tell you about my character. Endless quality time.',
+          foot: 'Projected happiness: yes',
+        },
+        {
+          heading: 'The ask',
+          body: 'So... what do you think, mi amore?',
+          foot: 'Thank you for your consideration.',
+        },
+      ],
+      next: 'Next slide',
+      prev: 'Previous slide',
+      counter: 'Slide',
+    },
+    interns: {
+      badges: [
+        { agency: 'GSIS', name: 'KARL', role: 'Intern · finding his way back' },
+        { agency: 'DILG', name: 'LJ', role: 'Intern · making herself proud' },
+      ],
+      note: 'Different offices, same thread.',
+    },
+  },
+
+  extras: {
+    title: 'Little things I didn’t want to leave out.',
+    accent: 'Little things',
+    hand: 'more of us, in no particular order',
+    label: 'extra keepsake',
+    alt: 'An extra photo of Karl and LJ',
+  },
+
+  letterSection: {
+    title: 'Some things needed their own envelope.',
+    accent: 'own envelope',
+    hand: 'open it when you’re ready',
+    aside: 'No rush. It’ll keep.',
+    sealPrompt: 'Press the seal to open',
+    sealAria: 'Open Karl’s letter to LJ',
+    envelopeTo: 'For LJ',
+    envelopeToSub: 'my mi amore',
+    envelopeFrom: 'from Karl, with all my heart',
+    stampTop: 'FOR LJ',
+    stampBottom: '2026',
+    postmark: 'DEC 31 · 2026 · K & LJ',
+    openAgain: 'Open it again',
+    close: 'Fold it back',
+    closeHint: 'You can open it whenever you need it.',
   },
 
   letter: {
-    titleLead: 'A letter for',
-    titleAccent: 'you.',
-    handNote: 'read this one slowly',
-    aside:
-      'No big speech. Just everything I want you to know, written down so you can come back to it whenever you need.',
+    dateline: 'December 31, 2026',
     salutation: 'My dearest LJ,',
-    photoCaption: 'exhibit A: us',
-    photoAlt: 'Karl and LJ — exhibit A: us',
     body: [
-      'I’ve started this letter a hundred times in my head. Not because I didn’t know what to say, but because I wanted to find a way to fit a whole year of loving you into words, and somehow “I love you” keeps feeling too small and too big at the same time.',
-      'So let me start here: **thank you for being the best part of my 2026.**',
-      'Thank you for the ordinary days that somehow became my favorite memories. For the conversations that started with nothing and ended up covering everything. For the laughter that came out of nowhere, the silly faces, the teasing, the inside jokes nobody else would understand. You have a way of turning a regular Tuesday into something I want to remember.',
-      'I don’t think you realize how much lighter my days feel because of you. One message from you can change my whole mood. One call can make a long day worth it. One “I’m here” from you feels like coming home. Somewhere along the way, without even trying, **you became the person I want to tell everything to first.**',
-      'I love the way you care. I love how soft your heart is, even when you try to act tough. I love how you notice the little things, how you remember what I said, how you show up for the people you love. I love the way you really laugh, and the way your smile gives you away before you even say a word. I love your strength on the days that are hard, and your softness on the days that are easy. I love that I get to see sides of you that not everyone gets to see.',
-      'And I love the way you make me want to be better. Not because you ask me to be someone else, but because loving you makes me want to be more patient, more honest, more present, more grateful. You make me want to be the kind of man who deserves the kind of love you give.',
-      'This year wasn’t perfect. Life never is. We had busy days and tired days, moments when we misunderstood each other, and moments when we had to choose each other anyway. But I wouldn’t trade any of it, because every high and every low taught me something I already suspected: **that what we have is worth choosing, again and again, even on the days that aren’t pretty.** Thank you for staying. Thank you for trying. Thank you for meeting me halfway and for letting me meet you there too.',
-      'I wish I could keep every version of you I’ve seen this year. The sleepy one. The excited one. The grumpy one. The one who laughs at the worst possible moment. The one who gets shy when I compliment her. The one who takes care of everyone. The one who lets me take care of her. I want all of them. I want the ordinary mornings and the late-night talks. I want the plans that go perfectly and the plans that fall apart. I want the boring days, the big days, and every quiet day in between.',
-      'I hope you know how beautiful you are. Not just in the way you look, though I could go on about that forever. I mean the kind of beautiful that shows up in how you treat people, how you carry yourself, how you keep going even when things are heavy. **You are the most magnetic person I know, LJ.** You walk into a room and it feels warmer. You make people feel seen. You make me feel seen.',
-      'I know I don’t always say things the right way. I know there are days when I’m clumsy with my words, or too quiet, or too much. But I need you to know that loving you is the easiest, surest thing I’ve ever felt. There’s no version of my 2026 that I want to remember without you in it. You are woven into all of it: the songs I replay, the jokes I save for you, the future I daydream about, the prayers I whisper when I’m being honest with myself.',
-      'You are my favorite notification. My safest conversation. My calm in the middle of everything. My favorite hello and my hardest goodbye. And if I’m being greedy, **my favorite forever, too.**',
-      'If this year was a movie, I’d watch it a thousand times, not because every scene was perfect, but because you were in it. You were the light. You were the laughter. You were the part that made all the rest make sense.',
-      'So here’s what I promise you for whatever comes next: I promise to keep showing up. To keep listening, really listening. To be gentle with your heart and honest with mine. To celebrate you loudly and hold you quietly. To keep choosing you, especially when it’s hard. To never let you forget how loved you are, even on the days you don’t feel very lovable. And to keep making a home out of wherever we are, as long as we’re together.',
-      'Thank you for this year, my love. Thank you for every laugh, every hug that didn’t need a reason, every time you chose us. Thank you for being you: the whole, real, wonderful you.',
-      'Here’s to more sunsets, more silly debates about nothing, more shared meals, more shoulders to cry on, more adventures, more slow mornings, and more memories that feel like home, in every year after this one.',
-      'I love you, LJ. **Today, tomorrow, and all the days I get to call ours.**',
+      'I’m writing this on the last night of 2026, and I keep thinking about a girl I saw during my first year at Saint Columban College. I didn’t know it then, but that smile would change so much of my life. I waited almost two years before I found the courage to tell you I liked you. **I’m still glad I did.**',
+      'Thank you for Rotonda and the first flowers I ever gave you. Thank you for the sleepless 24/7 calls, for Lei’s Resort, for hugging me from behind in the pool, and for every ordinary message that somehow became the best part of my day. Thank you for letting me be part of your Dean’s List journey. I was so proud of you then, and I still am.',
+      'I’m sorry for the chapters that weren’t pretty. I hurt you with my words, and I hurt you with my hands — I kicked you, and I nearly strangled you. I won’t dress that up or call it anything smaller than it was. Exhaustion doesn’t excuse it. Anger doesn’t excuse it. You deserved patience, safety, and gentleness, and I wasn’t safe. I’m responsible for that, and for learning to see when I’m close to my limit, to step back and set boundaries before I reach that edge.',
+      'Somewhere in trying to be everything for you, I forgot to take care of myself. I’m finding my way back: my focus, my friends, my work, my future. I’m learning that loving you doesn’t mean disappearing. It doesn’t mean carrying your whole world on my back, or letting my whole world shrink to one person. I want to love you honestly, gently, and without making you responsible for my happiness.',
+      'You call me “love.” I call you “mi amore,” and sometimes “ame.” Those little names are still my favorite words. I don’t know what 2027 will look like for us. I know we’re still in our mutual understanding, and I’m not writing this to rush you into a label. I’ve waited **two years and one month**, and I’m learning that waiting alone can’t be the foundation. Whatever comes next has to be built by both of us: trust, respect, accountability, and the willingness to keep choosing something healthy.',
+      '**I love you, LJ.** Not because I need you to complete me, but because I’ve seen your heart, your strength, and the way you keep trying, and I’m grateful I get to love you. What I want most is for you to be happy, to grow, to heal, and to become everything you hope to be. Whether I get to be beside you for all of it or only some of it, I’ll be thankful for the part I had.',
+      'Thank you for this year. Thank you for trying. **Thank you for being you.** I’m sorry for every time I made it unsafe. You deserved safer, and I’m working on being someone who is safe.',
+      'Here’s to becoming someone safer, steadier, and more whole. Here’s to you, LJ. Here’s to us, whatever comes next.',
     ],
-    signOff: 'Always yours,',
+    signOff: 'Always, with all my heart,',
     signature: 'Karl Angelo Medina',
-    ps: 'If you ever doubt how much you matter, come back to this page. I’ll be right here, loving you in every font, every frame, and every word.',
+    ps: 'P.S. I still think you should have bought me Skyrim. (Kidding. Mostly.)',
   },
 
   finale: {
-    titleLead: 'You’re my favorite part of',
-    titleAccent: '2026.',
-    sub: 'And my favorite thought about every year after.',
+    title: 'Our story is still being written.',
+    accent: 'still being written',
+    sub: 'Two years and one month. Still mi amore. Still growing. I don’t know what the next chapter holds, but I know I want it honest, gentle, and ours to write.',
+    status: 'December 31, 2026 · still in our mutual understanding · still growing',
     buttonLabel: 'Press the heart',
-    prompt: 'Go on. I dare you.',
-    afterPressHint: 'Press it again. There’s plenty more where that came from.',
+    prompt: 'It’s yours. Press it.',
+    afterPressHint: 'Press it again. There’s more where that came from.',
     notes: [
-      'I love you, LJ. Today, tomorrow, and every year we get.',
-      'You are my favorite hello and my hardest goodbye.',
-      'If I had to live 2026 again, I’d still find you first.',
-      'You + me. Still my favorite equation.',
+      'You’ll always be my mi amore, LJ.',
+      'I’m grateful for you — for trying, for being you, and for how far we’ve both come.',
+      'I’m learning to love you better, and to take care of myself too.',
+      'Whatever 2027 brings, I’m glad I got to love you through 2026.',
+      'Ame. Love. Mi amore. All of it.',
     ],
   },
 
   footer: {
-    hand: 'and that’s our year…',
-    topLabel: 'Replay our year',
-    titleLead: 'Here’s to',
-    titleAccent: 'us.',
-    names: 'Karl Angelo Medina  ♥  LJ Caballero',
-    meta: '2026 · Made with all my heart by Karl, for LJ.',
+    hand: 'from the first smile, to whatever comes next',
+    identityLead: 'I’m Karl Angelo Medina.',
+    identityTail: 'She’s LJ Caballero,',
+    identityAccent: 'my mi amore.',
+    note: 'This is our story: from the first smile, through everything we’ve experienced, to whatever comes next.',
+    still: 'Our story is still being written.',
+    metaDate: 'December 31, 2026',
+    metaMade: 'Made with all my heart, for LJ.',
+    replay: 'Read it again from the top',
   },
-} as const;
+
+  music: {
+    play: 'Play our song',
+    pause: 'Pause our song',
+  },
+};

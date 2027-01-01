@@ -2,10 +2,11 @@ import { useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { story } from '../data/story';
-import { HeartIcon, SparkleIcon } from './Icons';
+import { renderAccent } from '../lib/accent';
+import { HeartIcon } from './Icons';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const CONFETTI_COLORS = ['#ff2e93', '#ff5b47', '#ffb629', '#ffe27a', '#fff4e2', '#9a6bff'];
+const CONFETTI_COLORS = ['#ff2e93', '#ffb629', '#ffe27a', '#ff5b47', '#6a3dff', '#ffc4d8', '#c91868'];
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -32,8 +33,8 @@ export function Finale() {
     const heart = confetti.shapeFromText({ text: '♥', scalar: 2.4 });
 
     confetti({
-      particleCount: 64,
-      spread: 88,
+      particleCount: 60,
+      spread: 86,
       startVelocity: 38,
       gravity: 0.9,
       ticks: 230,
@@ -47,11 +48,11 @@ export function Finale() {
 
     window.setTimeout(() => {
       confetti({
-        particleCount: 34,
+        particleCount: 30,
         angle: 62,
-        spread: 58,
+        spread: 56,
         startVelocity: 46,
-        origin: { x: 0.02, y: 0.82 },
+        origin: { x: 0.02, y: 0.84 },
         colors: CONFETTI_COLORS,
         shapes: [heart, 'circle', 'star'],
         scalar: 0.95,
@@ -63,11 +64,11 @@ export function Finale() {
 
     window.setTimeout(() => {
       confetti({
-        particleCount: 34,
+        particleCount: 30,
         angle: 118,
-        spread: 58,
+        spread: 56,
         startVelocity: 46,
-        origin: { x: 0.98, y: 0.82 },
+        origin: { x: 0.98, y: 0.84 },
         colors: CONFETTI_COLORS,
         shapes: [heart, 'circle', 'star'],
         scalar: 0.95,
@@ -80,45 +81,38 @@ export function Finale() {
 
   return (
     <section id="us" className="finale" aria-labelledby="finale-title">
-      <div className="finale__bg" aria-hidden="true">
-        <span className="finale__orb" />
-        <span className="finale__ring finale__ring--one" />
-        <span className="finale__ring finale__ring--two" />
-        <SparkleIcon className="finale__spark finale__spark--one" />
-        <SparkleIcon className="finale__spark finale__spark--two" />
-        <SparkleIcon className="finale__spark finale__spark--three" />
-      </div>
-
       <div className="finale__inner">
         <motion.h2
           id="finale-title"
           className="finale__title"
-          initial={reduced ? false : { opacity: 0, y: 44 }}
+          initial={reduced ? false : { opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.95, ease: EASE }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.9, ease: EASE }}
         >
-          <span>{finale.titleLead}</span>{' '}
-          <span className="finale__accent">{finale.titleAccent}</span>
+          {renderAccent(finale.title, finale.accent, 'finale__accent')}
         </motion.h2>
 
         <motion.p
           className="finale__sub"
-          initial={reduced ? false : { opacity: 0, y: 24 }}
+          initial={reduced ? false : { opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
         >
           {finale.sub}
         </motion.p>
 
         <motion.div
           className="finale__stage"
-          initial={reduced ? false : { opacity: 0, scale: 0.86, y: 30 }}
+          initial={reduced ? false : { opacity: 0, scale: 0.88, y: 28 }}
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.85, delay: 0.2, ease: EASE }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.85, delay: 0.18, ease: EASE }}
         >
+          <span className="finale__ring finale__ring--one" aria-hidden="true" />
+          <span className="finale__ring finale__ring--two" aria-hidden="true" />
+
           <button
             ref={buttonRef}
             type="button"
@@ -151,6 +145,8 @@ export function Finale() {
 
           <p className="finale__hint">{presses > 0 ? finale.afterPressHint : '\u00A0'}</p>
         </motion.div>
+
+        <p className="finale__status">{finale.status}</p>
       </div>
     </section>
   );
