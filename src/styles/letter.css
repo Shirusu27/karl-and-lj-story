@@ -411,16 +411,28 @@
 }
 
 /* â”€â”€ the letter sheet that rises out of the pocket â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-.letter-sheet {
+/* holds the sheet (or the burning sheet + its fire overlay) */
+.letter-paper {
   position: relative;
   z-index: 6;
   width: min(100%, 47rem);
-  margin: calc(-1 * min(42vw, 20.8rem)) auto 0;
-  padding: clamp(1.6rem, 5vw, 4rem) clamp(1.3rem, 5.5vw, 4.5rem) clamp(1.9rem, 5vw, 3.6rem);
+  margin-inline: auto;
+}
+
+.letter-paper.is-active,
+.letter-paper:has(.letter-sheet) {
+  margin-top: calc(-1 * min(42vw, 20.8rem));
+}
+
+.letter-sheet {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: clamp(1.8rem, 5vw, 3.8rem) clamp(1.25rem, 5.5vw, 4.5rem) clamp(1.8rem, 5vw, 3.2rem);
   border-radius: 3px;
   background-color: var(--paper);
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 20%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 16%),
     linear-gradient(
       180deg,
       transparent 33.1%,
@@ -445,94 +457,6 @@
 .letter-sheet:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 5px;
-}
-
-.letter-sheet__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem;
-  padding-bottom: 0.95rem;
-  border-bottom: 1px dashed rgba(24, 10, 46, 0.28);
-  font-family: var(--mono);
-  font-size: clamp(0.6rem, 1.5vw, 0.74rem);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.letter-sheet__heart {
-  flex: none;
-  width: 0.95rem;
-  height: 0.95rem;
-  color: var(--red-deep);
-}
-
-.letter-sheet__salute {
-  margin-top: clamp(1.5rem, 3.5vw, 2.4rem);
-  font-family: var(--hand);
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
-  font-weight: 600;
-  line-height: 1;
-  color: var(--ink);
-}
-
-.letter-sheet__body {
-  display: grid;
-  gap: 1.05em;
-  max-width: 66ch;
-  margin-top: clamp(1.1rem, 2.6vw, 1.7rem);
-  font-family: var(--serif);
-  font-size: clamp(1rem, 1.2vw, 1.12rem);
-  line-height: 1.82;
-  color: var(--ink-soft);
-}
-
-.letter__mark {
-  padding: 0 0.08em;
-  background: linear-gradient(
-    transparent 52%,
-    rgba(255, 182, 41, 0.55) 52%,
-    rgba(255, 182, 41, 0.55) 94%,
-    transparent 94%
-  );
-  color: inherit;
-}
-
-.letter-sheet__sign {
-  display: grid;
-  justify-items: end;
-  gap: 0.35rem;
-  margin-top: clamp(1.9rem, 4vw, 2.7rem);
-  text-align: right;
-}
-
-.letter-sheet__signoff {
-  font-family: var(--serif);
-  font-size: clamp(1rem, 1.3vw, 1.12rem);
-  font-style: italic;
-  color: var(--ink-soft);
-}
-
-.letter-sheet__signature {
-  padding-bottom: 0.25rem;
-  border-bottom: 2px solid var(--red-deep);
-  font-family: var(--hand);
-  font-size: clamp(2.3rem, 5vw, 3.2rem);
-  font-weight: 600;
-  line-height: 1;
-  color: var(--ink);
-  transform: rotate(-2.5deg);
-}
-
-.letter-sheet__ps {
-  margin-top: clamp(1.7rem, 3.6vw, 2.3rem);
-  padding-top: 1rem;
-  border-top: 1px dashed rgba(24, 10, 46, 0.28);
-  font-family: var(--hand);
-  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
-  line-height: 1.2;
-  color: var(--ink-muted);
 }
 
 /* â”€â”€ fold-it-back controls â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -638,25 +562,6 @@
     letter-spacing: 0.07em;
   }
 
-  .letter-sheet__top {
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 0.3rem;
-  }
-
-  .letter-sheet__top .letter-sheet__heart {
-    order: 1;
-  }
-
-  .letter-sheet__top p:first-child {
-    order: 0;
-  }
-
-  .letter-sheet__top p:last-child {
-    order: 2;
-    flex-basis: 100%;
-    text-align: center;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -668,5 +573,469 @@
   .envelope__trigger-dot {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* ── the letter's words (LSM verbatim, no added salutation or sign-off) ── */
+.letter-sheet__crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.5rem, 3.6vw, 2.1rem);
+  color: var(--red-deep);
+}
+
+.letter-sheet__crest::before,
+.letter-sheet__crest::after {
+  content: '';
+  width: clamp(2rem, 8vw, 3.6rem);
+  height: 1px;
+  background: rgba(24, 10, 46, 0.22);
+}
+
+.letter-sheet__crest svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.letter-sheet__body {
+  display: grid;
+  gap: 1.02em;
+  max-width: 66ch;
+  margin-inline: auto;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.2vw, 1.09rem);
+  line-height: 1.82;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.letter-sheet__body p {
+  margin: 0;
+}
+
+.letter-sheet__greeting {
+  margin-bottom: 0.15em !important;
+  font-family: var(--hand);
+  font-size: clamp(2.15rem, 5vw, 3.05rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.letter-sheet__beat {
+  font-size: 1.06em;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.letter-sheet__closing {
+  margin-top: 0.45em !important;
+  padding-top: 1.15em;
+  border-top: 1px dashed rgba(24, 10, 46, 0.3);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ── Click me: burn the sheet → rose ───────────────────────── */
+.letter-sheet__burn-zone {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  margin-top: clamp(2.2rem, 6vw, 3.4rem);
+  padding-top: clamp(1.4rem, 4vw, 2rem);
+  border-top: 1px dashed rgba(24, 10, 46, 0.26);
+}
+
+.letter-sheet__burn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.65rem 0.8rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--red-deep), var(--red-bright));
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 14px 26px -12px rgba(143, 13, 69, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s ease;
+}
+
+.letter-sheet__burn:hover:not(:disabled) {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow:
+    0 18px 30px -12px rgba(201, 24, 104, 0.85),
+    0 0 0 6px rgba(255, 182, 41, 0.18);
+}
+
+.letter-sheet__burn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.letter-sheet__burn:disabled {
+  cursor: default;
+}
+
+.letter-sheet__burn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.letter-sheet__burn-note {
+  font-family: var(--hand);
+  font-size: clamp(1.08rem, 2.4vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink-muted);
+  transform: rotate(-1deg);
+}
+
+@property --burn {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes letter-burn-front {
+  from {
+    --burn: 0;
+  }
+  to {
+    --burn: 1;
+  }
+}
+
+.letter-paper.is-burning {
+  animation: letter-burn-front 1.55s cubic-bezier(0.45, 0, 0.7, 1) forwards;
+}
+
+.letter-sheet.is-burning {
+  pointer-events: none;
+  filter: saturate(0.86) brightness(0.95);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--burn-start, 2000px) - var(--burn) * var(--burn-span, 900px) - 9rem),
+    transparent calc(var(--burn-start, 2000px) - var(--burn) * var(--burn-span, 900px))
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--burn-start, 2000px) - var(--burn) * var(--burn-span, 900px) - 9rem),
+    transparent calc(var(--burn-start, 2000px) - var(--burn) * var(--burn-span, 900px))
+  );
+}
+
+.letter-fire {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.letter-fire__edge {
+  position: absolute;
+  top: calc(var(--burn-start, 2000px) - var(--burn) * var(--burn-span, 900px));
+  left: -2.5%;
+  right: -2.5%;
+  height: clamp(76px, 13vw, 136px);
+  background: linear-gradient(
+    to top,
+    #fff3b0 0%,
+    #ffc24a 3%,
+    #ff7a1a 8%,
+    #b1260b 16%,
+    rgba(52, 14, 22, 0.92) 30%,
+    rgba(24, 10, 22, 0.5) 58%,
+    transparent 100%
+  );
+  clip-path: polygon(
+    0 100%,
+    3% 86%,
+    6% 100%,
+    10% 80%,
+    14% 100%,
+    19% 88%,
+    24% 100%,
+    29% 78%,
+    34% 100%,
+    40% 90%,
+    46% 100%,
+    52% 82%,
+    58% 100%,
+    64% 88%,
+    70% 100%,
+    76% 80%,
+    82% 100%,
+    88% 90%,
+    93% 100%,
+    97% 84%,
+    100% 100%
+  );
+  filter: blur(0.6px);
+  transform: translateY(-100%);
+  animation: fire-flicker 0.2s steps(2, end) infinite alternate;
+}
+
+@keyframes fire-flicker {
+  from {
+    opacity: 0.86;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.letter-fire__ember {
+  position: absolute;
+  top: calc(var(--burn-start, 2000px) - var(--burn) * var(--burn-span, 900px));
+  left: var(--x);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6c9 0%, #ffb629 45%, #ff5b47 78%, transparent 100%);
+  box-shadow: 0 0 10px 2px rgba(255, 150, 40, 0.7);
+  opacity: 0;
+  animation: ember-fly var(--dur) ease-out var(--delay) infinite;
+}
+
+@keyframes ember-fly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(1);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), -110px, 0) scale(0.35);
+  }
+}
+
+/* ── the rose that grows where the letter was ──────────────── */
+.rose-stage {
+  position: relative;
+  z-index: 6;
+  width: min(100%, 52rem);
+  margin: calc(-1 * min(42vw, 20.8rem)) auto 0;
+  padding: clamp(1.9rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3rem);
+  overflow: hidden;
+  border-radius: 4px;
+  background:
+    radial-gradient(85% 70% at 50% 30%, rgba(255, 182, 41, 0.26), transparent 62%),
+    radial-gradient(120% 90% at 50% 100%, rgba(201, 24, 104, 0.34), transparent 66%),
+    var(--night-deep);
+  box-shadow:
+    0 44px 80px -34px rgba(0, 0, 0, 0.9),
+    0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.rose-stage:focus {
+  outline: none;
+}
+
+.rose-stage:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.rose-stage__sun {
+  position: absolute;
+  top: 29%;
+  left: 50%;
+  z-index: 0;
+  width: min(74%, 30rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 200deg,
+    rgba(255, 182, 41, 0.36),
+    rgba(255, 91, 71, 0.14),
+    rgba(255, 46, 147, 0.24),
+    rgba(255, 182, 41, 0.36)
+  );
+  opacity: 0.92;
+  transform: translate(-50%, -50%);
+  -webkit-mask-image: radial-gradient(circle, #000 34%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 34%, transparent 70%);
+  animation: rose-sun-turn 28s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rose-sun-turn {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.rose-stage__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+.rose-stage__kicker {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.rose-stage__title {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+}
+
+.rose-stage__flower {
+  width: min(70vw, 19rem);
+  margin-top: 0.45rem;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.5));
+  transform-origin: 50% 85%;
+  animation: rose-sway 7s ease-in-out 2.2s infinite;
+}
+
+.rose__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rose-petal {
+  transform-box: view-box;
+  transform-origin: 180px 184px;
+}
+
+@keyframes rose-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.rose-rain {
+  --fall: 680px;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rose-rain__petal {
+  position: absolute;
+  top: -64px;
+  display: block;
+  aspect-ratio: 40 / 50;
+  opacity: 0;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25));
+  animation: rose-petal-fall var(--petal-dur, 7s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.rose-rain__petal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes rose-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  8% {
+    opacity: var(--petal-opacity, 0.8);
+  }
+  55% {
+    opacity: var(--petal-opacity, 0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift, 0px), var(--fall), 0) rotate(var(--petal-spin, 360deg));
+  }
+}
+
+.rose-stage__line {
+  max-width: 38ch;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.4vw, 1.14rem);
+  line-height: 1.62;
+  color: rgba(255, 244, 226, 0.9);
+}
+
+.rose-stage__actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+.rose-stage__hint {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .letter-sheet {
+    padding: 1.6rem 1.15rem 1.8rem;
+  }
+
+  .letter-sheet__body {
+    font-size: 0.98rem;
+    line-height: 1.76;
+  }
+
+  .rose-stage {
+    padding: 1.5rem 1rem 1.8rem;
+  }
+
+  .rose-stage__flower {
+    width: min(68vw, 16rem);
+  }
+
+  .rose-rain {
+    --fall: 580px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-paper.is-burning {
+    animation: none;
+  }
+
+  .letter-sheet.is-burning {
+    filter: none;
+    opacity: 0.5;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .rose-stage__sun,
+  .rose-stage__flower {
+    animation: none;
   }
 }

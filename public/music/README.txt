@@ -1,10 +1,15 @@
-OPTIONAL: YOUR SONG  ♪
+YOUR SONG  ♪
 
-Drop one audio file in this folder named `our-song.mp3`
-(or .m4a, .ogg or .wav — the first one found is used).
+The song in this folder is `that-smile-is-a-trap.mp3`
+("That Smile is a Trap" — Auric Veil). The first audio file found here
+is used, so keep just one song in the folder.
 
-A little vinyl "Play our song" button will appear on the site
-automatically. It never autoplays; LJ presses play when she wants to.
+It does NOT autoplay on page load. The first time LJ opens the
+envelope, the song starts and loops. A paper pill with a spinning
+record appears at the bottom-left ("Pause our song" / "Play our song")
+so she can stop or restart it whenever she wants. If the browser
+refuses the automatic start, the pill stays visible and one tap starts it.
+Music keeps playing through the letter burning and the rose.
 
-No file here? No problem — the button simply stays hidden.
+No file here? No problem — the pill simply stays hidden.
 Keep the file under ~8 MB so the page stays light.

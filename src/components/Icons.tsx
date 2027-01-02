@@ -105,6 +105,15 @@ export function MusicIcon(props: IconProps) {
   );
 }
 
+export function FlameIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 2.6c.7 3.9 4.6 5.5 4.6 10.1a4.6 4.6 0 0 1-9.2 0c0-1.9.8-3.2 2-4.4.6 1 1.3 1.6 2.1 2 .2-2.8-.5-5.3.5-7.7Z" />
+      <path d="M12 17.6c-1.3 0-2.2-.9-2.2-2.1 0-1 .5-1.6 1.2-2.4.4.6.9.9 1.4 1.2.7.6 1.5 1.1 1.5 1.9 0 .8-.8 1.4-1.9 1.4Z" />
+    </svg>
+  );
+}
+
 export function PauseIcon(props: IconProps) {
   return (
     <svg {...base} {...props} fill="currentColor" stroke="none">

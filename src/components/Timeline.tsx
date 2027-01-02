@@ -5,7 +5,7 @@ import { ChapterKeepsake } from './KeepsakeArt';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/** Eleven keepsakes, sewn one after another onto a single red thread. */
+/** Twelve keepsakes, sewn one after another onto a single red thread. */
 export function Timeline() {
   const reduced = useReducedMotion();
 

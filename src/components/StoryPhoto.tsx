@@ -9,6 +9,8 @@ type StoryPhotoProps = {
   priority?: boolean;
   className?: string;
   sizes?: string;
+  fit?: 'cover' | 'contain';
+  position?: string;
 };
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -21,6 +23,8 @@ export function StoryPhoto({
   priority = false,
   className = '',
   sizes,
+  fit = 'cover',
+  position,
 }: StoryPhotoProps) {
   const [failed, setFailed] = useState(false);
   const tone = ((slot - 1) % 4) + 1;
@@ -29,7 +33,7 @@ export function StoryPhoto({
   if (photo && !failed) {
     return (
       <img
-        className={`story-photo ${className}`}
+        className={`story-photo ${fit === 'contain' ? 'story-photo--contain' : ''} ${className}`}
         src={photo.src}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
@@ -37,6 +41,7 @@ export function StoryPhoto({
         decoding="async"
         draggable={false}
         sizes={sizes}
+        style={position ? { objectPosition: position } : undefined}
         onError={() => setFailed(true)}
       />
     );

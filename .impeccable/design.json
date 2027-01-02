@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T18:46:48.034Z",
-  "title": "Design System: Alaala 2026 â€” Year-End Memory Box",
+  "generatedAt": "2027-01-02T05:46:30.599Z",
+  "title": "Design System: Alaala 2026 — Year-End Memory Box",
   "extensions": {
     "colorMeta": {
       "ink": {
@@ -458,7 +458,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero \"2026.\", heading and footer identity in Bricolage Grotesque 700â€“800."
+        "purpose": "Hero \"2026.\", heading and footer identity in Bricolage Grotesque 700–800."
       },
       "headline": {
         "displayName": "Headline",
@@ -539,12 +539,12 @@
       },
       {
         "name": "envelope-open",
-        "value": "seal pop 0.4s â†’ flap fold 0.95s (0.16s delay) â†’ letter rise 0.95s (0.55s delay) â†’ scroll to sheet at 1.5s",
+        "value": "seal pop 0.4s → flap fold 0.95s (0.16s delay) → letter rise 0.95s (0.55s delay) → scroll to sheet at 1.5s",
         "purpose": "The one authored showpiece moment."
       },
       {
         "name": "thread-draw",
-        "value": "pathLength 0â†’1 over 1.5s, staggered per chapter on scroll",
+        "value": "pathLength 0→1 over 1.5s, staggered per chapter on scroll",
         "purpose": "The red thread sewing keepsakes together."
       },
       {
@@ -599,29 +599,29 @@
       "name": "Keepsake Artifact",
       "kind": "card",
       "description": "One authored physical artifact per chapter (ticket, receipt, pass, certificate, boarding pass, note, slide window, badges).",
-      "html": "<article class=\"ds-receipt\"><p class=\"ds-kicker\">FLOWERS FOR LJ</p><p>First bouquet Â· First date</p><p>Rotonda</p><div class=\"ds-rule\"></div><div class=\"ds-total\"><span>TOTAL</span><b>â‚±1,700</b></div><p class=\"ds-hand\">Worth every peso</p></article>",
+      "html": "<article class=\"ds-receipt\"><p class=\"ds-kicker\">FLOWERS FOR LJ</p><p>First bouquet · First date</p><p>Rotonda</p><div class=\"ds-rule\"></div><div class=\"ds-total\"><span>TOTAL</span><b>₱1,700</b></div><p class=\"ds-hand\">Worth every peso</p></article>",
       "css": ".ds-receipt{width:min(100%,250px);padding:1rem 1.1rem;background:repeating-linear-gradient(180deg,transparent 0 1.9rem,rgba(24,10,46,.07) 1.9rem calc(1.9rem + 1px)),#fffaf1;color:#180a2e;font-family:\"Courier Prime\",monospace;font-size:.8rem;box-shadow:0 20px 34px -20px rgba(0,0,0,.8);clip-path:polygon(0 0,100% 0,100% 96%,96% 100%,92% 96%,88% 100%,84% 96%,80% 100%,76% 96%,72% 100%,68% 96%,64% 100%,60% 96%,56% 100%,52% 96%,48% 100%,44% 96%,40% 100%,36% 96%,32% 100%,28% 96%,24% 100%,20% 96%,16% 100%,12% 96%,8% 100%,4% 96%,0 100%);transform:rotate(-3deg)}.ds-kicker{font-weight:700;letter-spacing:.12em;color:#a30f51}.ds-rule{margin:.7rem 0;border-top:1px dashed rgba(24,10,46,.28)}.ds-total{display:flex;justify-content:space-between;align-items:baseline}.ds-total b{font-family:\"Bricolage Grotesque Variable\",sans-serif;font-size:1.6rem;font-weight:800}.ds-hand{font-family:\"Caveat Variable\",cursive;font-size:1.3rem;color:#a30f51}"
     },
     {
       "name": "Envelope with Wax Seal",
       "kind": "card",
-      "description": "Large cream envelope at 1.5:1 on the ink desk, with postmark, stamp, hand-lettered address and a berry Kâ™¥L wax seal. Clicking the centre opens the flap and reveals the letter.",
-      "html": "<div class=\"ds-envelope\"><div class=\"ds-front\"><span class=\"ds-postmark\">DEC 31 Â· 2026 Â· K &amp; LJ</span><div class=\"ds-stamp\">FOR LJ<br>â™¥<br>2026</div><div class=\"ds-to\"><b>For LJ</b><em>my mi amore</em></div><span class=\"ds-from\">FROM KARL, WITH ALL MY HEART</span></div><div class=\"ds-flap\"></div><div class=\"ds-seal\">K â™¥ L</div></div>",
+      "description": "Large cream envelope at 1.5:1 on the ink desk, with postmark, stamp, hand-lettered address and a berry K♥L wax seal. Clicking the centre opens the flap and reveals the letter.",
+      "html": "<div class=\"ds-envelope\"><div class=\"ds-front\"><span class=\"ds-postmark\">DEC 31 · 2026 · K &amp; LJ</span><div class=\"ds-stamp\">FOR LJ<br>♥<br>2026</div><div class=\"ds-to\"><b>For LJ</b><em>my mi amore</em></div><span class=\"ds-from\">FROM KARL, WITH ALL MY HEART</span></div><div class=\"ds-flap\"></div><div class=\"ds-seal\">K ♥ L</div></div>",
       "css": ".ds-envelope{position:relative;width:min(100%,44rem);aspect-ratio:1.5/1;border-radius:3px;background:#2a1350;box-shadow:0 48px 80px -36px rgba(0,0,0,.92),0 14px 26px rgba(0,0,0,.4);perspective:1700px}.ds-front{position:absolute;inset:0;z-index:3;clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,0 100%);background:linear-gradient(155deg,#fff4e2 0%,#f7e3c3 55%,#edcf9f 100%);color:#180a2e}.ds-postmark{position:absolute;top:38%;right:5%;padding:.18rem .42rem;border:1.5px solid rgba(24,10,46,.46);border-radius:3px;font-family:\"Courier Prime\",monospace;font-size:.6rem;color:rgba(24,10,46,.66);transform:rotate(-6deg)}.ds-stamp{position:absolute;top:15%;right:6.5%;width:5.2rem;padding:.3rem;display:grid;place-items:center;background:#fffaf1;outline:1.5px dashed rgba(24,10,46,.42);outline-offset:-5px;font-family:\"Courier Prime\",monospace;font-size:.66rem;font-weight:700;color:#a30f51;transform:rotate(3deg)}.ds-to{position:absolute;top:70%;left:6%;right:6%;text-align:center}.ds-to b{display:block;font-size:clamp(2rem,6.4cqw,3.3rem);font-weight:800;line-height:1;letter-spacing:-.035em}.ds-to em{font-family:\"Caveat Variable\",cursive;font-size:clamp(1.4rem,4.2cqw,2.15rem);font-style:normal;color:#a30f51}.ds-from{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);font-family:\"Courier Prime\",monospace;font-size:.7rem;letter-spacing:.11em;color:#6b4a76;white-space:nowrap}.ds-flap{position:absolute;top:0;left:0;z-index:4;width:100%;height:62%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#fff4e2 0%,#f6e1bf 68%,#ebcfa2 100%);transform-origin:top center}.ds-seal{position:absolute;top:59.5%;left:50%;z-index:6;display:grid;place-items:center;width:clamp(3.9rem,13.2cqw,5.8rem);aspect-ratio:1;border-radius:47% 53% 50% 50%/52% 48% 54% 46%;background:radial-gradient(circle at 34% 28%,#ff8fb3 0%,#e0246f 42%,#8f0d45 100%);color:#fffaf1;font-weight:800;transform:translate(-50%,-50%) rotate(-6deg)}"
     },
     {
       "name": "Letter Sheet",
       "kind": "card",
-      "description": "Opened cream ruled-paper letter, 47rem max width, 66ch Spectral body, butter highlighter marks, hand signature and P.S.",
-      "html": "<article class=\"ds-letter\"><header>DECEMBER 31, 2026 <span>â™¥</span> FOR LJ Â· MY MI AMORE</header><p class=\"ds-salute\">My dearest LJ,</p><p class=\"ds-letter-p\">Iâ€™m writing this on the last night of 2026. <mark>Iâ€™m still glad I did.</mark></p><p class=\"ds-sign\">Karl Angelo Medina</p></article>",
-      "css": ".ds-letter{width:min(100%,47rem);padding:clamp(1.6rem,5vw,4rem) clamp(1.3rem,5.5vw,4.5rem);border-radius:3px;background:#fffaf1;color:#180a2e;box-shadow:0 48px 84px -36px rgba(0,0,0,.88),0 8px 20px rgba(0,0,0,.34)}.ds-letter header{display:flex;justify-content:space-between;padding-bottom:.95rem;border-bottom:1px dashed rgba(24,10,46,.28);font-family:\"Courier Prime\",monospace;font-size:.74rem;letter-spacing:.1em;color:#6b4a76}.ds-salute{margin-top:2rem;font-family:\"Caveat Variable\",cursive;font-size:2.4rem;font-weight:600;line-height:1}.ds-letter-p{max-width:66ch;margin-top:1.4rem;font-family:\"Spectral\",Georgia,serif;font-size:1.1rem;line-height:1.82;color:#2a1350}.ds-letter-p mark{padding:0 .08em;background:linear-gradient(transparent 52%,rgba(255,182,41,.55) 52% 94%,transparent 94%);color:inherit}.ds-sign{margin-top:2rem;text-align:right;font-family:\"Caveat Variable\",cursive;font-size:2.8rem;font-weight:600;border-bottom:2px solid #a30f51;display:inline-block;float:right}"
+      "description": "Opened cream ruled-paper sheet carrying the 51 verbatim LSM paragraphs in a 66ch Spectral column, with a small heart crest, a Caveat greeting, a closing rule and the berry \"Click me\" burn button. No added letterhead, salutation, signature or P.S.",
+      "html": "<article class=\"ds-letter\"><div class=\"ds-crest\">♥</div><p class=\"ds-greeting\">Happy New Year, mi amoreee. ❤️</p><p class=\"ds-letter-p\">…the untouched letter, paragraph by paragraph…</p><p class=\"ds-letter-p ds-closing\">…the closing paragraph, set off by a dashed rule…</p><div class=\"ds-burn\"><button type=\"button\">🔥 Click me</button><small>the letter burns. something grows.</small></div></article>",
+      "css": ".ds-letter{width:min(100%,47rem);padding:clamp(1.8rem,5vw,3.8rem) clamp(1.25rem,5.5vw,4.5rem) clamp(1.8rem,5vw,3.2rem);border-radius:3px;background:#fffaf1;color:#180a2e;box-shadow:0 48px 84px -36px rgba(0,0,0,.88),0 8px 20px rgba(0,0,0,.34)}.ds-crest{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-bottom:1.8rem;color:#a30f51}.ds-crest::before,.ds-crest::after{content:\"\";width:3rem;height:1px;background:rgba(24,10,46,.22)}.ds-greeting{font-family:\"Caveat Variable\",cursive;font-size:clamp(2.15rem,5vw,3.05rem);font-weight:700;line-height:1.05}.ds-letter-p{max-width:66ch;margin-top:1em;font-family:\"Spectral\",Georgia,serif;font-size:1.06rem;line-height:1.82;color:#2a1350}.ds-closing{margin-top:1.4em;padding-top:1.1em;border-top:1px dashed rgba(24,10,46,.3);color:#180a2e;font-weight:500}.ds-burn{display:grid;justify-items:center;gap:.55rem;margin-top:2.6rem;padding-top:1.6rem;border-top:1px dashed rgba(24,10,46,.26)}.ds-burn button{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.65rem 0.8rem 1.35rem;border-radius:999px;background:linear-gradient(135deg,#a30f51,#ff2e93);color:#fffaf1;font-family:\"Courier Prime\",monospace;font-size:.86rem;font-weight:700;letter-spacing:.04em;box-shadow:0 14px 26px -12px rgba(143,13,69,.82)}.ds-burn small{font-family:\"Caveat Variable\",cursive;font-size:1.25rem;color:#6b4a76;transform:rotate(-1deg)}"
     },
     {
       "name": "Love Button",
       "kind": "button",
       "readsTo": "button-primary",
       "description": "The kept finale: berry heart button with pulsing rings, beating heart, confetti burst and rotating note.",
-      "html": "<button class=\"ds-love\" type=\"button\"><span class=\"ds-love-heart\">â™¥</span><span class=\"ds-love-label\">PRESS THE HEART</span></button>",
+      "html": "<button class=\"ds-love\" type=\"button\"><span class=\"ds-love-heart\">♥</span><span class=\"ds-love-label\">PRESS THE HEART</span></button>",
       "css": ".ds-love{position:relative;display:grid;place-items:center;width:clamp(8.8rem,21vw,11.5rem);aspect-ratio:1;border-radius:48% 52% 50% 50%/51% 49% 53% 47%;background:radial-gradient(circle at 34% 28%,#ff62a8 0%,#c91868 46%,#7d0c3f 100%);color:#fff4e2;box-shadow:0 28px 46px -18px rgba(0,0,0,.88),0 0 0 10px rgba(201,24,104,.16),inset 0 3px 4px rgba(255,255,255,.32);font-family:\"Courier Prime\",monospace;font-weight:700;font-size:.74rem;letter-spacing:.12em;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.ds-love:hover{transform:translateY(-4px) scale(1.03) rotate(-1.5deg)}.ds-love:focus-visible{outline:3px solid #ffb629;outline-offset:4px}.ds-love-heart{display:block;font-size:2.6rem;line-height:1}"
     },
     {
@@ -642,23 +642,41 @@
       "name": "Skyrim Deck Window",
       "kind": "card",
       "description": "Playable four-slide PowerPoint window inside chapter 10, with title bar, cream slide, progress dots and Next slide control.",
-      "html": "<div class=\"ds-deck\"><div class=\"ds-deck-bar\"><span></span><span></span><span></span> Skyrim_Proposal_FINAL.ppt <b>01 / 04</b></div><div class=\"ds-slide\"><small>A BUSINESS PROPOSAL Â· BY KARL ANGELO MEDINA</small><h3>Why you should buy me Skyrim</h3><p>Special Edition + Anniversary Edition</p></div><div class=\"ds-deck-foot\"><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span><span class=\"ds-next\">Next slide â†’</span></div></div>",
+      "html": "<div class=\"ds-deck\"><div class=\"ds-deck-bar\"><span></span><span></span><span></span> Skyrim_Proposal_FINAL.ppt <b>01 / 04</b></div><div class=\"ds-slide\"><small>A BUSINESS PROPOSAL · BY KARL ANGELO MEDINA</small><h3>Why you should buy me Skyrim</h3><p>Special Edition + Anniversary Edition</p></div><div class=\"ds-deck-foot\"><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span><span class=\"ds-next\">Next slide →</span></div></div>",
       "css": ".ds-deck{width:min(100%,430px);border-radius:6px;overflow:hidden;background:#2a1350;color:#fff4e2;box-shadow:0 26px 48px -22px rgba(0,0,0,.8);transform:rotate(-2deg)}.ds-deck-bar{display:flex;align-items:center;gap:.35rem;padding:.55rem .8rem;font-family:\"Courier Prime\",monospace;font-size:.6rem;letter-spacing:.06em}.ds-deck-bar span{width:.45rem;height:.45rem;border-radius:50%;background:#ff5b47}.ds-deck-bar span:nth-child(2){background:#ffb629}.ds-deck-bar span:nth-child(3){background:#6a3dff}.ds-deck-bar b{margin-left:auto;color:#ffb629;font-weight:400}.ds-slide{padding:1.2rem 1.4rem;background:#fffaf1;color:#180a2e}.ds-slide small{font-family:\"Courier Prime\",monospace;font-size:.6rem;letter-spacing:.1em;color:#a30f51}.ds-slide h3{margin:.4rem 0;font-size:1.5rem;font-weight:800;line-height:1.05;letter-spacing:-.03em}.ds-slide p{font-family:\"Spectral\",Georgia,serif;color:#2a1350}.ds-deck-foot{display:flex;align-items:center;gap:.4rem;padding:.7rem 1rem}.ds-dot{width:.45rem;height:.45rem;border-radius:50%;background:rgba(255,244,226,.35)}.ds-dot:first-child{background:#ffb629}.ds-next{margin-left:auto;padding:.4rem .8rem;border-radius:999px;background:#ffb629;color:#180a2e;font-family:\"Courier Prime\",monospace;font-size:.62rem;font-weight:700}"
+    },
+    {
+      "name": "Burn to Rose",
+      "kind": "card",
+      "description": "Where the letter was: a deep-night panel with a turning conic sunset halo, a layered SVG rose that blooms petal by petal, 30 CSS petals raining behind the content, a pet-names caption (\"For my mi amore, from her kap.\") and the outlined \"Read it again\" pill.",
+      "html": "<section class=\"ds-rose\"><span class=\"ds-halo\"></span><p class=\"ds-kicker\">WHERE THE LETTER WAS</p><h3>A rose, for you.</h3><div class=\"ds-bloom\">✿</div><p class=\"ds-caption\">What burns away doesn’t get the last word. For my mi amore, from her kap.</p><button type=\"button\">Read it again</button></section>",
+      "css": ".ds-rose{position:relative;width:min(100%,52rem);padding:clamp(1.9rem,5vw,3rem) 1.5rem;display:grid;justify-items:center;gap:.55rem;overflow:hidden;text-align:center;border-radius:4px;background:radial-gradient(85% 70% at 50% 30%,rgba(255,182,41,.26),transparent 62%),radial-gradient(120% 90% at 50% 100%,rgba(201,24,104,.34),transparent 66%),#180a2e;color:#fff4e2;box-shadow:0 44px 80px -34px rgba(0,0,0,.9)}.ds-halo{position:absolute;top:29%;left:50%;width:min(74%,30rem);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 200deg,rgba(255,182,41,.36),rgba(255,91,71,.14),rgba(255,46,147,.24),rgba(255,182,41,.36));transform:translate(-50%,-50%);-webkit-mask-image:radial-gradient(circle,#000 34%,transparent 70%);mask-image:radial-gradient(circle,#000 34%,transparent 70%)}.ds-kicker{position:relative;font-family:\"Courier Prime\",monospace;font-size:.7rem;letter-spacing:.16em;color:#ffe27a}.ds-rose h3{position:relative;font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;line-height:1;letter-spacing:-.03em}.ds-bloom{position:relative;font-size:5rem;line-height:1.1;color:#ff2e93;text-shadow:0 24px 30px rgba(0,0,0,.5)}.ds-caption{position:relative;max-width:38ch;font-family:\"Spectral\",Georgia,serif;font-size:1.1rem;line-height:1.62}.ds-rose button{position:relative;margin-top:.5rem;padding:.72rem 1.3rem;border:1px solid rgba(255,244,226,.18);border-radius:999px;color:#fffaf1;font-family:\"Courier Prime\",monospace;font-size:.8rem}"
+    },
+    {
+      "name": "Music Pill",
+      "kind": "button",
+      "description": "Paper pill at the bottom-left with a spinning vinyl disc and Courier label; appears only after the first envelope open, toggles the looping song (\"Pause our song\" / \"Play our song\") and pulses a gold ring when one tap is needed to start.",
+      "html": "<button class=\"ds-music\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-disc\"></span><span>Pause our song</span><span>♫</span></button>",
+      "css": ".ds-music{display:inline-flex;align-items:center;gap:.65rem;padding:.5rem 1rem .5rem .55rem;border-radius:999px;background:#fffaf1;color:#180a2e;font-family:\"Courier Prime\",monospace;font-size:.82rem;font-weight:700;box-shadow:0 18px 34px -16px rgba(0,0,0,.8)}.ds-disc{width:2rem;height:2rem;border-radius:50%;background:repeating-radial-gradient(circle,#ff2e93 0 2px,#180a2e 2px 4px);box-shadow:inset 0 0 0 5px #c91868,inset 0 0 0 6px #180a2e}.ds-music:focus-visible{outline:3px solid #ffb629;outline-offset:3px}"
     }
   ],
   "narrative": {
-    "northStar": "Alaala 2026 â€” the year-end memory box",
+    "northStar": "Alaala 2026 — the year-end memory box",
     "overview": [
-      "An editorial memory box laid out on an ink-violet desk at 11:58 PM on December 31, 2026: eleven chapters, each an editorial spread of title, serif prose and hand note beside a taped print and an authored physical artifact, sewn together by one continuous coral-red thread.",
-      "The site then narrows to one large cream envelope. Pressing its centre breaks the berry wax seal, folds the flap back and lifts the letter into a ruled paper sheet; the page closes on the retained Sunset Cinema heart button over a breathing conic orb.",
-      "The palette is the approved original Sunset palette â€” ink-violet night, violet sky, berry/magenta/coral heat, marigold/butter sun, cream and paper â€” with Bricolage Grotesque, Courier Prime, Spectral and Caveat replacing the old template-like Gloock/Manrope pairing."
+      "An editorial memory box laid out on an ink-violet desk at 11:58 PM on December 31, 2026: twelve chapters on one continuous coral-red thread, each an editorial spread of title, serif prose and hand note beside a taped real print (or designed placeholder) and an authored physical artifact.",
+      "Thirteen real photos fill the cover and ten chapter slots, with fifteen more loose prints tucked before the envelope; two unfilled chapter slots (Lei’s Resort and December) keep their designed numbered placeholders.",
+      "The site then narrows to one large cream envelope. Pressing its centre breaks the berry wax seal, folds the flap back, lifts the untouched LSM letter into a ruled paper sheet and starts the looping song. At the bottom of the letter, a berry \"Click me\" button burns the sheet from the bottom up and lets a rose bloom in its place while petals rain; \"Read it again\" returns to the envelope.",
+      "The page closes on the retained Sunset Cinema heart button over a breathing conic orb.",
+      "The palette is the approved original Sunset palette — ink-violet night, violet sky, berry/magenta/coral heat, marigold/butter sun, cream and paper — with Bricolage Grotesque, Courier Prime, Spectral and Caveat replacing the old template-like Gloock/Manrope pairing."
     ],
     "keyCharacteristics": [
-      "Eleven numbered keepsakes on one thread, with designed artifacts (ticket, message thread, receipt, call card, pool pass, certificate, boarding pass, anniversary note, playable Skyrim PowerPoint, internship badges) instead of blog cards.",
+      "Twelve numbered keepsakes on one thread, with designed artifacts (ticket, message thread, receipt, call card, pool pass, certificate, boarding pass, anniversary note, playable Skyrim PowerPoint, five-case game shelf, internship badges) instead of blog cards.",
       "Editorial dateline, oversized year and taped print in the hero, with the original striped sunset sun behind it.",
-      "A large envelope with a real seal-pop, flap-fold and letter-rise sequence; the letter is only revealed this way.",
+      "A large envelope with a real seal-pop, flap-fold and letter-rise sequence; the verbatim 51-paragraph LSM letter is only revealed this way, with no added salutation, sign-off or P.S.",
+      "A \"Click me\" burn-to-rose transform: upward fire wipe with embers, then a layered SVG rose blooming over a turning sunset halo while petal rain falls.",
+      "An optional looping song (\"That Smile is a Trap\" — Auric Veil) unlocked by the first envelope open, with a persistent pause/play paper pill.",
       "Original Sunset Cinema finale kept: berry heart button, conic orb, confetti in the sunset palette.",
-      "Truthful, specific first-person copy that names hard chapters and accountability without inventing forgiveness or romanticising harm."
+      "Truthful, specific first-person copy that names hard chapters and accountability without inventing forgiveness or romanticising harm, including Cebu (hitting, punching, kicking; near-breakup; apology and lasting regret) and the pet names Dolce and kap."
     ],
     "rules": [
       {
@@ -688,28 +706,28 @@
       },
       {
         "name": "The One Showpiece Rule",
-        "body": "The envelope opening is the one authored showpiece; other reveals stay restrained and the heart finale is preserved as the closing moment.",
+        "body": "Only three authored motion moments are allowed: the envelope opening, the \"Click me\" burn-to-rose transform, and the music pill unlock. Everything else stays restrained and the heart finale is preserved as the closing moment.",
         "section": "elevation"
       }
     ],
     "dos": [
       "Do keep the memory-box structure: desk, thread, chapter nodes, taped prints, physical artifacts, envelope.",
-      "Do keep the sunset palette and the hero sun / finale orb as the two light events.",
-      "Do write specific, truthful first-person copy using the real names, dates and places in story.ts.",
-      "Do keep the envelope open/close sequence working on desktop, mobile, keyboard and reduced motion.",
-      "Do keep designed placeholders until real photos are dropped into public/photos/."
+      "Do keep the sunset palette and the hero sun / finale orb as the two static light events; the short fire glow belongs only to the burn.",
+      "Do write specific, truthful first-person copy using the real names, dates, places and pet names (mi amore, Dolce, kap) in story.ts.",
+      "Do keep the envelope open/close, burn-to-rose and music pill sequences working on desktop, mobile, keyboard and reduced motion.",
+      "Do keep designed placeholders for unfilled slots (07 Lei’s Resort, 13 December) and real photos for everything in public/photos/."
     ],
     "donts": [
-      "Don't return to a blog template, generic hero, glass cards, sidebars or pill stacks.",
-      "Don't drift the palette to navy/red/gold/teal or add new accent hues.",
-      "Don't use gradient-clipped text, coloured halo glows, rounded app containers or emoji icons.",
-      "Don't let mobile envelope stamp, postmark, seal and address collide or let the header cover the opened letter.",
-      "Don't fabricate photos, forgiveness, relationship labels or milestones not in story.ts."
+      "Don’t return to a blog template, generic hero, glass cards, sidebars or pill stacks.",
+      "Don’t drift the palette to navy/red/gold/teal or add new accent hues.",
+      "Don’t use gradient-clipped text, coloured halo glows, rounded app containers or emoji icons.",
+      "Don’t let mobile envelope stamp, postmark, seal and address collide or let the header cover the opened letter.",
+      "Don’t fabricate photos, forgiveness, relationship labels or milestones not in story.ts; don’t edit the LSM letter or soften the Cebu and anniversary chapters."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "72b40673269347d4b9be5f79c4f12b75b87710436ebd56f18f8ba6fd178152f1"
+    "digest": "cb8d662e0b6cf8b85a642bf949e5c3b018aedb7ce526cf486a04839c87515eb7"
   }
 }

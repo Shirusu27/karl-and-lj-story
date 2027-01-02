@@ -26,6 +26,8 @@ function ChapterPhoto({
       tape={tape}
       priority={priority}
       sizes="(max-width: 900px) 52vw, 28vw"
+      fit={chapter.photo.fit}
+      position={chapter.photo.position}
     />
   );
 }
@@ -361,6 +363,33 @@ export function ChapterKeepsake({ chapter }: { chapter: Chapter }) {
           <SkyrimDeck />
         </div>
       );
+
+    case 'games': {
+      const data = keepsakes.games;
+      return (
+        <div className="art art--games">
+          <ChapterPhoto chapter={chapter} className="art-games__photo" tape="gold" />
+          <div className="game-shelf art-games__shelf">
+            <p className="game-shelf__label">{data.label}</p>
+            <ul className="game-shelf__list">
+              {data.items.map((item, index) => (
+                <li key={item.name} className={`game-case game-case--${item.tone}`}>
+                  <span className="game-case__no" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="game-case__copy">
+                    <strong className="game-case__name">{item.name}</strong>
+                    <span className="game-case__meta">{item.meta}</span>
+                  </span>
+                  <HeartIcon filled className="game-case__heart" aria-hidden="true" />
+                </li>
+              ))}
+            </ul>
+            <p className="game-shelf__foot">{data.foot}</p>
+          </div>
+        </div>
+      );
+    }
 
     case 'interns': {
       const data = keepsakes.interns;

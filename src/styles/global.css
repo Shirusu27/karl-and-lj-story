@@ -451,6 +451,11 @@ ol {
   object-fit: cover;
 }
 
+.story-photo--contain {
+  object-fit: contain;
+  background: var(--ink);
+}
+
 .story-fallback {
   --tone-bg: #2a1350;
   --tone-ink: #fff4e2;
@@ -563,6 +568,42 @@ ol {
   transform: translateY(-2px);
 }
 
+.music-pill.is-waiting {
+  animation: music-nudge 1.8s ease-in-out infinite;
+}
+
+.music-pill.is-waiting::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  opacity: 0;
+  animation: music-ring 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes music-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes music-ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
 .music-pill__disc {
   display: grid;
   place-items: center;
@@ -655,6 +696,24 @@ ol {
 
 .extras__card:hover {
   transform: rotate(0deg) translateY(-6px);
+}
+
+.extras__card .photo-card__caption {
+  text-wrap: balance;
+}
+
+/* ── utilities ─────────────────────────────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
 }
 
 /* ── footer ────────────────────────────────────────────────── */

@@ -14,6 +14,9 @@ type MediaManifest = {
   music: { file: string; src: string } | null;
 };
 
+/** Slots 01–13 belong to the cover + 12 chapters; 14 and up are loose extras. */
+export const EXTRA_START_SLOT = 14;
+
 export const media = raw as MediaManifest;
 
 export const coverPhoto = media.photos.find((photo) => photo.slot === 1);
@@ -22,7 +25,7 @@ export function photoForSlot(slot: number): MediaPhoto | undefined {
   return media.photos.find((photo) => photo.slot === slot);
 }
 
-export const extraPhotos = media.photos.filter((photo) => photo.slot >= 13);
+export const extraPhotos = media.photos.filter((photo) => photo.slot >= EXTRA_START_SLOT);
 export const song = media.music;
 export const photoCount = media.photos.length;
 
